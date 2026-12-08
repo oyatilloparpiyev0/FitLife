@@ -1,0 +1,125 @@
+/* FitLife — Responsive Breakpoints & Mobile Adaptations (responsive.css) */
+
+/* Tablets & Small Laptops (<= 1080px) */
+@media (max-width: 1080px) {
+  .workouts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nutrition-layout,
+  .video-showcase,
+  .progress-analytics-grid,
+  .cabinet-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Navigation Threshold (<= 920px) */
+@media (max-width: 920px) {
+  #desktopNav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: grid;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .hero-image-card {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Mobile Phones (<= 640px) */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .navbar-inner {
+    min-height: 66px;
+  }
+
+  .nav-actions .btn-ghost,
+  .nav-actions .btn-primary {
+    display: none;
+  }
+
+  .hero-section {
+    padding: 36px 0 46px;
+  }
+
+  .section-block {
+    padding: 54px 0;
+  }
+
+  .workouts-grid,
+  .meals-grid,
+  .kpi-grid,
+  .form-row-2,
+  .profile-stats-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filter-controls {
+    width: 100%;
+  }
+
+  .video-stage {
+    min-height: 300px;
+  }
+
+  .video-overlay-content {
+    padding: 18px;
+  }
+
+  .video-queue-item {
+    grid-template-columns: 92px 1fr;
+  }
+
+  .video-queue-thumb {
+    width: 92px;
+    height: 58px;
+  }
+
+  .schedule-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .schedule-item-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .bar-chart {
+    gap: 6px;
+  }
+
+  .bar-track {
+    max-width: 30px;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast-item {
+    max-width: 100%;
+  }
+}

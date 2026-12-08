@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitLife — Zamonaviy Fitness va Sog'lom Turmush Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="topNavbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" id="brandLogo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.5L10.5 7L13.5 10L20 3.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 20.5H20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+            <circle cx="18.5" cy="15.5" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Fit<span>Life</span></span>
+      </a>
+
+      <nav class="nav-links" id="desktopNav" aria-label="Asosiy menyu">
+        <a href="#workouts" class="nav-link" data-section="workouts">Mashqlar</a>
+        <a href="#nutrition" class="nav-link" data-section="nutrition">Ovqatlanish</a>
+        <a href="#schedule" class="nav-link" data-section="schedule">Jadval</a>
+        <a href="#videos" class="nav-link" data-section="videos">Videolar</a>
+        <a href="#progress" class="nav-link" data-section="progress">Progress</a>
+        <a href="#cabinet" class="nav-link" data-section="cabinet">Kabinet</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon theme-toggle" id="themeToggleBtn" aria-label="Mavzuni almashtirish" title="Dark / Light rejim">
+          <span class="theme-icon-sun" id="sunIcon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon-moon hidden" id="moonIcon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+        </button>
+
+        <button type="button" class="btn btn-ghost" id="openLoginBtn">Kirish</button>
+        <button type="button" class="btn btn-primary" id="openRegisterBtn">Ro'yxatdan o'tish</button>
+
+        <button type="button" class="btn-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyuni ochish" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-inner">
+        <a href="#workouts" class="mobile-nav-link">1–5. Mashqlar (Uy / Zal / Mushak / Kardio)</a>
+        <a href="#nutrition" class="mobile-nav-link">6. Ovqatlanish rejalari</a>
+        <a href="#schedule" class="mobile-nav-link">7. Kunlik mashg'ulot jadvali</a>
+        <a href="#videos" class="mobile-nav-link">8. Mashqlar videosi</a>
+        <a href="#progress" class="mobile-nav-link">11–12. Bajarilgan mashqlar & Progress</a>
+        <a href="#cabinet" class="mobile-nav-link">9. Shaxsiy kabinet</a>
+        <div class="mobile-drawer-actions">
+          <button type="button" class="btn btn-ghost btn-block" id="mobileLoginBtn">Kirish</button>
+          <button type="button" class="btn btn-primary btn-block" id="mobileRegisterBtn">Ro'yxatdan o'tish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Yangi bosqich • Maqsadga aniq harakat</span>
+          </div>
+          <h1 class="hero-title">
+            Har bir mashq — <span class="gradient-text">kuchliroq</span> va sog'lomroq o'zingizga qadam
+          </h1>
+          <p class="hero-subtitle">
+            FitLife platformasida uy va zal mashqlari, mushak o'stirish dasturlari, kardio sessiyalari,
+            shaxsiy ovqatlanish rejasi, kunlik jadval va real vaqtdagi progress statistikasi bir joyda jamlangan.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#workouts" class="btn btn-primary btn-lg" id="heroStartBtn">Mashqlarni boshlash</a>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroRegisterBtn">Bepul ro'yxatdan o'tish</button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong id="heroCompletedCount">0</strong>
+              <span>Bajarilgan mashq</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong id="heroCaloriesCount">0 kkal</strong>
+              <span>Sarflangan energiya</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong id="heroStreakCount">1 kun</strong>
+              <span>Faol seriya</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80"
+              alt="Zamonaviy sport zalida mashg'ulot"
+              class="hero-img"
+              data-fallback="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=80"
+            />
+            <div class="floating-stat-card top-card">
+              <span class="stat-label">Bugungi maqsad</span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="heroGoalBar" style="width: 0%;"></div>
+              </div>
+              <span class="stat-sub" id="heroGoalText">0% bajarildi</span>
+            </div>
+            <div class="floating-stat-card bottom-card">
+              <span class="stat-badge-pill">FITLIFE PRO</span>
+              <p id="heroActiveUserBanner">Mehmon rejimi • Natijalar saqlanadi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections 1-5 & 11: Sport, Home, Gym, Muscle Building, Cardio + Mark Completed -->
+    <section class="section-block" id="workouts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">1–5 & 11-BO'LIMLAR</span>
+            <h2 class="section-title">Mashq dasturlari va bajarish nazorati</h2>
+            <p class="section-desc">
+              Yo'nalishni tanlang, mashq tafsilotlarini ko'ring, videoni oching yoki bir tugma bilan bajarilgan deb belgilang.
+            </p>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="resetCompletedBtn">Bajarilganlarni tozalash</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-toolbar">
+          <div class="category-tabs" id="workoutCategoryTabs" role="tablist" aria-label="Mashq yo'nalishlari">
+            <button type="button" class="filter-tab active" data-category="all">Barcha mashqlar (1)</button>
+            <button type="button" class="filter-tab" data-category="home">Uy sharoitida (2)</button>
+            <button type="button" class="filter-tab" data-category="gym">Zal mashqlari (3)</button>
+            <button type="button" class="filter-tab" data-category="muscle">Mushak o'stirish (4)</button>
+            <button type="button" class="filter-tab" data-category="cardio">Kardio mashqlari (5)</button>
+          </div>
+
+          <div class="filter-controls">
+            <select id="levelFilterSelect" class="select-control" aria-label="Qiyinlik darajasi">
+              <option value="all">Barcha darajalar</option>
+              <option value="Boshlang'ich">Boshlang'ich</option>
+              <option value="O'rta">O'rta</option>
+              <option value="Yuqori">Yuqori</option>
+            </select>
+            <input type="search" id="workoutSearchInput" class="input-control search-input" placeholder="Mashq nomini qidiring..." aria-label="Mashq qidirish" />
+          </div>
+        </div>
+
+        <!-- Workouts Grid -->
+        <div class="workouts-grid" id="workoutsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 6: Ovqatlanish rejalari -->
+    <section class="section-block section-alt" id="nutrition">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">6-BO'LIM</span>
+            <h2 class="section-title">Ovqatlanish rejalari</h2>
+            <p class="section-desc">
+              Maqsadingizga mos ratsionni tanlang, kunlik kaloriya va oqsil-yog'-uglevod (BJU) balansini hisoblang.
+            </p>
+          </div>
+          <div class="goal-switcher" id="nutritionGoalTabs">
+            <button type="button" class="goal-pill active" data-goal="muscle">Mushak massasi</button>
+            <button type="button" class="goal-pill" data-goal="weightloss">Vazn kamaytirish</button>
+            <button type="button" class="goal-pill" data-goal="balanced">Muvozanatli</button>
+          </div>
+        </div>
+
+        <div class="nutrition-layout">
+          <div class="meals-grid" id="mealsGrid"></div>
+
+          <aside class="calorie-calc-card" id="calorieCalculatorCard">
+            <h3>Shaxsiy kaloriya kalkulyatori</h3>
+            <p class="muted-text">Parametrlaringiz asosida kunlik kaloriya va oqsil ehtiyojini hisoblang.</p>
+            <form id="calorieCalcForm" class="stack-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="calcWeight">Vazn (kg)</label>
+                  <input type="number" id="calcWeight" class="input-control" min="35" max="250" value="72" required />
+                </div>
+                <div class="form-group">
+                  <label for="calcHeight">Bo'y (sm)</label>
+                  <input type="number" id="calcHeight" class="input-control" min="120" max="240" value="176" required />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="calcAge">Yosh</label>
+                  <input type="number" id="calcAge" class="input-control" min="12" max="100" value="25" required />
+                </div>
+                <div class="form-group">
+                  <label for="calcActivity">Faollik</label>
+                  <select id="calcActivity" class="select-control">
+                    <option value="1.375">Yengil (1–3 kun)</option>
+                    <option value="1.55" selected>O'rtacha (3–5 kun)</option>
+                    <option value="1.725">Yuqori (6–7 kun)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block" id="calcCaloriesBtn">Hisoblash va saqlash</button>
+            </form>
+
+            <div class="calc-result-box" id="calorieResultBox">
+              <div class="calc-main-val">
+                <span id="resultCaloriesVal">2 650</span>
+                <small>kkal / kun</small>
+              </div>
+              <div class="macro-pills">
+                <span class="macro-pill">Oqsil: <strong id="resultProteinVal">165g</strong></span>
+                <span class="macro-pill">Yog': <strong id="resultFatVal">72g</strong></span>
+                <span class="macro-pill">Uglevod: <strong id="resultCarbsVal">310g</strong></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Kunlik mashg'ulot jadvali -->
+    <section class="section-block" id="schedule">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">7-BO'LIM</span>
+            <h2 class="section-title">Kunlik mashg'ulot jadvali</h2>
+            <p class="section-desc">
+              Hafta kunlari bo'yicha rejani ko'ring, yangi mashg'ulot qo'shing yoki mavjud vaqtni o'zgartiring.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="openAddScheduleBtn">+ Jadvalga mashq qo'shish</button>
+        </div>
+
+        <div class="day-selector-strip" id="daySelectorStrip">
+          <button type="button" class="day-chip active" data-day="Dushanba">Dushanba</button>
+          <button type="button" class="day-chip" data-day="Seshanba">Seshanba</button>
+          <button type="button" class="day-chip" data-day="Chorshanba">Chorshanba</button>
+          <button type="button" class="day-chip" data-day="Payshanba">Payshanba</button>
+          <button type="button" class="day-chip" data-day="Juma">Juma</button>
+          <button type="button" class="day-chip" data-day="Shanba">Shanba</button>
+          <button type="button" class="day-chip" data-day="Yakshanba">Yakshanba</button>
+        </div>
+
+        <div class="schedule-list-card">
+          <div class="schedule-card-top">
+            <h3 id="activeScheduleDayTitle">Dushanba mashg'ulotlari</h3>
+            <span class="badge-soft" id="scheduleDaySummary">3 ta reja</span>
+          </div>
+          <div class="schedule-items" id="scheduleItemsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Mashqlar videosi -->
+    <section class="section-block section-alt" id="videos">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">8-BO'LIM</span>
+            <h2 class="section-title">Mashqlar videosi va texnika qo'llanmasi</h2>
+            <p class="section-desc">
+              Har bir harakatning to'g'ri texnikasi, nafas olish ritmi va taymer yordamida amaliy mashq ko'rsatmalari.
+            </p>
+          </div>
+        </div>
+
+        <div class="video-showcase">
+          <div class="video-player-panel" id="videoPlayerPanel">
+            <div class="video-stage" id="videoStage">
+              <img
+                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1100&q=80"
+                alt="Mashq videosi preview"
+                id="activeVideoPoster"
+                class="video-poster-img"
+              />
+              <div class="video-overlay-content">
+                <span class="video-tag" id="activeVideoCategory">ZAL MASHQLARI</span>
+                <h3 id="activeVideoTitle">Shtanga bilan o'tirib-turish (Squat) texnikasi</h3>
+                <p id="activeVideoDesc">Tovonni yerdan uzmasdan, belni neytral holatda saqlab chuqur o'tiring.</p>
+                <div class="video-controls-bar">
+                  <button type="button" class="btn btn-primary" id="togglePracticeTimerBtn">
+                    <span id="timerBtnLabel">Taymerni boshlash (45s)</span>
+                  </button>
+                  <span class="timer-readout" id="practiceTimerDisplay">00:45</span>
+                  <button type="button" class="btn btn-secondary" id="completeActiveVideoBtn">Bajarildi deb belgilash</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="video-tips-box">
+              <h4>Muhim texnik ko'rsatmalar:</h4>
+              <ul id="activeVideoTipsList">
+                <li>Nafasni pastga tushishda oling, yuqoriga ko'tarilishda chiqaring.</li>
+                <li>Tizzalar oyoq uchlari yo'nalishida harakatlansin.</li>
+                <li>Har bir yondashuvda 10–12 marta aniq amplitudada bajaring.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="video-playlist" id="videoPlaylist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections 11 & 12: Mashqlarni bajarilgan deb belgilash + Progress statistikasi -->
+    <section class="section-block" id="progress">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">11 & 12-BO'LIMLAR</span>
+            <h2 class="section-title">Progress statistikasi va bajarilgan mashqlar</h2>
+            <p class="section-desc">
+              Haftalik faollik grafikasi, umumiy ko'rsatkichlar va bajarilgan mashqlar ro'yxati real vaqtda yangilanadi.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="logQuickSessionBtn">+ Bugungi faollikni qo'shish (+150 kkal)</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Bajarilgan mashqlar</span>
+            <strong class="kpi-value" id="statCompletedTotal">0 / 8</strong>
+            <span class="kpi-trend positive" id="statCompletionPercent">0% dastur yakunlandi</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Jami sarflangan kaloriya</span>
+            <strong class="kpi-value" id="statTotalCalories">0 kkal</strong>
+            <span class="kpi-trend positive">Faol mashg'ulot hisobi</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Jami mashg'ulot vaqti</span>
+            <strong class="kpi-value" id="statTotalMinutes">0 daq</strong>
+            <span class="kpi-trend">Haftalik maqsad: 180 daq</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Haftalik maqsad bajarilishi</span>
+            <strong class="kpi-value" id="statWeeklyGoal">0%</strong>
+            <div class="mini-progress"><div id="statWeeklyBar" style="width: 0%;"></div></div>
+          </div>
+        </div>
+
+        <div class="progress-analytics-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3>Haftalik faollik diagrammasi (kkal)</h3>
+              <span class="badge-soft" id="chartPeakLabel">Eng yuqori: Dush</span>
+            </div>
+            <div class="bar-chart" id="weeklyBarChart" role="img" aria-label="Haftalik kaloriya diagrammasi"></div>
+          </div>
+
+          <div class="completed-log-card">
+            <div class="chart-header">
+              <h3>Bajarilgan mashqlar ro'yxati</h3>
+              <span class="badge-soft" id="completedCountBadge">0 ta</span>
+            </div>
+            <div class="completed-list" id="completedWorkoutsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: Shaxsiy kabinet -->
+    <section class="section-block section-alt" id="cabinet">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">9-BO'LIM</span>
+            <h2 class="section-title">Shaxsiy kabinet</h2>
+            <p class="section-desc">
+              Profilingiz ma'lumotlari, maqsadingiz va shaxsiy fitness ko'rsatkichlaringizni boshqaring.
+            </p>
+          </div>
+          <div class="cabinet-top-actions">
+            <button type="button" class="btn btn-secondary" id="cabinetEditProfileBtn">Profilni tahrirlash</button>
+            <button type="button" class="btn btn-ghost" id="cabinetLogoutBtn">Chiqish</button>
+          </div>
+        </div>
+
+        <div class="cabinet-grid" id="cabinetContent">
+          <div class="profile-summary-card">
+            <div class="profile-avatar-row">
+              <div class="profile-avatar" id="cabinetAvatar">FL</div>
+              <div>
+                <h3 id="cabinetUserName">Azizbek Karimov</h3>
+                <p class="muted-text" id="cabinetUserEmail">azizbek@fitlife.uz</p>
+                <span class="role-badge" id="cabinetUserGoal">Maqsad: Mushak o'stirish</span>
+              </div>
+            </div>
+            <div class="profile-stats-mini">
+              <div>
+                <span class="muted-text">Joriy vazn</span>
+                <strong id="cabinetWeightVal">72 kg</strong>
+              </div>
+              <div>
+                <span class="muted-text">Maqsadli vazn</span>
+                <strong id="cabinetTargetWeightVal">76 kg</strong>
+              </div>
+              <div>
+                <span class="muted-text">Kunlik kaloriya</span>
+                <strong id="cabinetCalorieTarget">2 650 kkal</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cabinet-settings-card">
+            <h3>Maqsad va eslatmalar sozlamasi</h3>
+            <form id="cabinetGoalForm" class="stack-form">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="cabinetGoalSelect">Asosiy maqsad</label>
+                  <select id="cabinetGoalSelect" class="select-control">
+                    <option value="Mushak o'stirish">Mushak o'stirish</option>
+                    <option value="Vazn kamaytirish">Vazn kamaytirish</option>
+                    <option value="Chidamlilik va kardio">Chidamlilik va kardio</option>
+                    <option value="Umumiy salomatlik">Umumiy salomatlik</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cabinetTargetWeightInput">Maqsadli vazn (kg)</label>
+                  <input type="number" id="cabinetTargetWeightInput" class="input-control" min="35" max="220" value="76" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="cabinetNoteInput">Shaxsiy motivatsiya eslatmasi</label>
+                <input type="text" id="cabinetNoteInput" class="input-control" placeholder="Masalan: Har kuni kamida 30 daqiqa mashq qilaman!" />
+              </div>
+              <button type="submit" class="btn btn-primary" id="saveCabinetBtn">O'zgarishlarni saqlash</button>
+            </form>
+            <p class="motivation-quote" id="cabinetQuoteDisplay">"Intizom — vaqtinchalik ilhomdan kuchliroq."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Fit<span>Life</span></span>
+        <p class="muted-text">Har kuni sog'lom, faol va kuchli hayot sari.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#workouts">Mashqlar</a>
+        <a href="#nutrition">Ovqatlanish</a>
+        <a href="#schedule">Jadval</a>
+        <a href="#videos">Videolar</a>
+        <a href="#progress">Progress</a>
+        <a href="#cabinet">Kabinet</a>
+      </div>
+      <p class="footer-copy">© 2026 FitLife Platformasi. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <!-- Section 10: Ro'yxatdan o'tish & Kirish Modal -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Ro'yxatdan o'tish</h3>
+        <button type="button" class="btn-icon" id="closeAuthModalBtn" aria-label="Modalni yopish">✕</button>
+      </div>
+
+      <div class="auth-switcher">
+        <button type="button" class="auth-tab active" id="tabRegister">Ro'yxatdan o'tish</button>
+        <button type="button" class="auth-tab" id="tabLogin">Kirish</button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" class="stack-form">
+        <div class="form-group">
+          <label for="regName">To'liq ism-sharif</label>
+          <input type="text" id="regName" class="input-control" placeholder="Masalan: Madina Rustamova" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email manzil</label>
+          <input type="email" id="regEmail" class="input-control" placeholder="name@example.com" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword">Parol</label>
+            <input type="password" id="regPassword" class="input-control" minlength="6" placeholder="Kamida 6 belgi" required />
+          </div>
+          <div class="form-group">
+            <label for="regGoal">Maqsad</label>
+            <select id="regGoal" class="select-control">
+              <option value="Mushak o'stirish">Mushak o'stirish</option>
+              <option value="Vazn kamaytirish">Vazn kamaytirish</option>
+              <option value="Chidamlilik va kardio">Chidamlilik va kardio</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regWeight">Joriy vazn (kg)</label>
+            <input type="number" id="regWeight" class="input-control" min="35" max="220" value="65" required />
+          </div>
+          <div class="form-group">
+            <label for="regTargetWeight">Maqsadli vazn (kg)</label>
+            <input type="number" id="regTargetWeight" class="input-control" min="35" max="220" value="60" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitRegisterBtn">Akkaunt yaratish</button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="stack-form hidden">
+        <div class="form-group">
+          <label for="loginEmail">Email manzil</label>
+          <input type="email" id="loginEmail" class="input-control" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Parol</label>
+          <input type="password" id="loginPassword" class="input-control" placeholder="Parolingizni kiriting" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitLoginBtn">Kabinetga kirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Schedule Modal -->
+  <div class="modal-backdrop" id="scheduleModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="scheduleModalTitle">Jadvalga mashg'ulot qo'shish</h3>
+        <button type="button" class="btn-icon" id="closeScheduleModalBtn" aria-label="Modalni yopish">✕</button>
+      </div>
+      <form id="addScheduleForm" class="stack-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="schedDaySelect">Kun</label>
+            <select id="schedDaySelect" class="select-control">
+              <option value="Dushanba">Dushanba</option>
+              <option value="Seshanba">Seshanba</option>
+              <option value="Chorshanba">Chorshanba</option>
+              <option value="Payshanba">Payshanba</option>
+              <option value="Juma">Juma</option>
+              <option value="Shanba">Shanba</option>
+              <option value="Yakshanba">Yakshanba</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="schedTimeInput">Vaqt</label>
+            <input type="time" id="schedTimeInput" class="input-control" value="07:30" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="schedTitleInput">Mashg'ulot nomi</label>
+          <input type="text" id="schedTitleInput" class="input-control" placeholder="Masalan: 30 daqiqa yugurish va press" required />
+        </div>
+        <div class="form-group">
+          <label for="schedTypeSelect">Yo'nalish</label>
+          <select id="schedTypeSelect" class="select-control">
+            <option value="Uy mashqi">Uy mashqi</option>
+            <option value="Zal mashqi">Zal mashqi</option>
+            <option value="Mushak dasturi">Mushak dasturi</option>
+            <option value="Kardio">Kardio</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="saveScheduleBtn">Jadvalga qo'shish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Workout Detail Modal -->
+  <div class="modal-backdrop" id="workoutDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">Mashq tafsilotlari</h3>
+        <button type="button" class="btn-icon" id="closeDetailModalBtn" aria-label="Modalni yopish">✕</button>
+      </div>
+      <div id="workoutDetailBody" class="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
